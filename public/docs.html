@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panduan Penggunaan - Pinterest Scraper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .code-block {
+        font-family: "Consolas", "Monaco", "Courier New", monospace;
+      }
+      /* Smooth scrolling */
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-800 font-sans min-h-screen">
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+      <div
+        class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-2">
+          <span class="text-[#E60023] font-bold text-xl">Pinterest</span>
+          <span class="font-semibold text-lg">Scraper Docs</span>
+        </div>
+        <a
+          href="/"
+          class="text-sm font-medium text-gray-600 hover:text-[#E60023] transition-colors flex items-center gap-1"
+        >
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10 19l-7-7m0 0l7-7m-7 7h18"
+            ></path>
+          </svg>
+          Kembali ke scrap
+        </a>
+      </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-10 space-y-12">
+      <section class="text-center space-y-4">
+        <h1 class="text-4xl font-extrabold text-gray-900">
+          Panduan Penggunaan
+        </h1>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          Panduan lengkap mulai dari menyiapkan akun Pinterest, upload gambar,
+          hingga melakukan scraping link secara otomatis.
+        </p>
+      </section>
+
+      <section
+        class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100"
+      >
+        <div class="flex items-center gap-3 mb-6 border-b pb-4">
+          <div
+            class="w-8 h-8 rounded-full bg-[#E60023] text-white flex items-center justify-center font-bold"
+          >
+            1
+          </div>
+          <h2 class="text-xl font-bold text-gray-800">
+            Persiapan di Pinterest
+          </h2>
+        </div>
+
+        <div class="space-y-8">
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 mt-1">
+              <svg
+                class="w-6 h-6 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                ></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 text-lg">
+                A. Membuat Board Baru
+              </h3>
+              <ol
+                class="list-decimal list-inside text-gray-600 mt-2 space-y-2 text-sm"
+              >
+                <li>Buka Profil Pinterest kamu.</li>
+                <li>
+                  Klik tanda <strong>(+)</strong> di sisi kanan, pilih
+                  <strong>Papan (Board)</strong>.
+                </li>
+                <li>Beri nama Board (contoh: <em>"My Assets"</em>).</li>
+                <li>
+                  <span
+                    class="text-red-600 font-bold bg-red-50 px-2 py-0.5 rounded"
+                    >PENTING:</span
+                  >
+                  Jangan centang opsi "Rahasiakan papan ini" (Keep this board
+                  secret).
+                  <strong>Board harus Publik.</strong>
+                </li>
+                <li>Klik <strong>Buat (Create)</strong>.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 mt-1">
+              <svg
+                class="w-6 h-6 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
+                ></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 text-lg">
+                B. Mengupload Gambar (Bulk/Banyak)
+              </h3>
+              <p class="text-gray-600 text-sm mb-3">
+                Cara termudah memasukkan banyak gambar ke Board:
+              </p>
+              <ul
+                class="list-disc list-inside text-gray-600 space-y-2 text-sm bg-gray-50 p-4 rounded-lg"
+              >
+                <li>
+                  Klik tanda <strong>(+)</strong> pilih
+                  <strong>Buat Pin</strong>.
+                </li>
+                <li>
+                  Kamu bisa <strong>Drag & Drop</strong> banyak gambar sekaligus
+                  (jika browser mendukung) atau upload satu per satu.
+                </li>
+                <li>
+                  Pastikan di bagian menu <em>dropdown</em> (atas), kamu memilih
+                  <strong>Board</strong> yang baru saja dibuat tadi.
+                </li>
+                <li>Klik <strong>Simpan</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 mt-1">
+              <svg
+                class="w-6 h-6 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
+                ></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 text-lg">
+                C. Menyalin Link Board
+              </h3>
+              <p class="text-sm text-gray-600 mb-2">
+                Buka halaman Board yang sudah berisi gambar, lalu salin URL dari
+                address bar browser.
+              </p>
+              <div
+                class="bg-blue-50 border-l-4 border-blue-500 p-3 text-sm text-blue-700"
+              >
+                <strong>Format yang benar:</strong><br />
+                <code class="text-xs"
+                  >https://id.pinterest.com/username_kamu/nama-board/</code
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 opacity-80 hover:opacity-100 transition-opacity"
+      >
+        <div class="flex items-center gap-3 mb-4 border-b pb-4">
+          <div
+            class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold"
+          >
+            2
+          </div>
+          <h2 class="text-xl font-bold text-gray-800">
+            Pergi ke halaman scrap
+          </h2>
+        </div>
+        <ol class="list-decimal list-inside space-y-3 text-gray-700">
+          <li class="pl-2">
+            Buka
+            <a href="/" class="text-blue-600 underline font-medium"
+              >Halaman Utama</a
+            >.
+          </li>
+          <li class="pl-2">
+            Tempel (Paste) link Board Pinterest ke kolom input.
+          </li>
+          <li class="pl-2">
+            Klik tombol merah <strong>"Fetch Images"</strong>.
+          </li>
+          <li class="pl-2">
+            Tunggu loading selesai. Gambar akan muncul di grid.
+          </li>
+          <li
+            class="pl-2 font-semibold text-green-700 bg-green-50 inline-block px-2 rounded"
+          >
+            Klik gambar mana saja untuk menyalin link HD-nya secara otomatis!
+          </li>
+        </ol>
+      </section>
+
+      <section class="border-t border-gray-200 pt-8">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">
+          Make sure this problem :
+        </h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-orange-50 p-4 rounded-lg border border-orange-100">
+            <h4
+              class="font-bold text-orange-800 text-sm flex items-center gap-2"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                ></path>
+              </svg>
+              Gambar Tidak Muncul?
+            </h4>
+            <p class="text-xs text-orange-700 mt-1">
+              Pastikan Board tidak disetting "Secret" (Rahasia). Coba buka link
+              board di Incognito Mode browser kamu. Jika tidak bisa dibuka di
+              sana, berarti Scraper juga tidak bisa membacanya.
+            </p>
+          </div>
+          <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+            <h4 class="font-bold text-blue-800 text-sm flex items-center gap-2">
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                ></path>
+              </svg>
+              Gambar Kurang Banyak?
+            </h4>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-gray-100 py-6 mt-12">
+      <div class="max-w-4xl mx-auto px-4 text-center text-gray-500 text-sm">
+        &copy; Credits - Yuiichiro - CDN Assets Free
+      </div>
+    </footer>
+  </body>
+</html>
