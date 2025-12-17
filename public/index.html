@@ -88,8 +88,7 @@
         </svg>
         <span id="starCount" class="text-xs font-bold text-gray-300 group-hover:text-white">0</span>
     </button>
-                <!-- <a href="https://github.com" target="_blank" class="hover:text-white transition-colors">Support me Coffe</a> -->
-            </div>
+                </div>
         </div>
     </nav>
 
@@ -134,6 +133,12 @@
             
             <div id="grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                 </div>
+
+            <div id="loadMoreContainer" class="hidden text-center mb-8">
+                <button onclick="loadMore()" class="bg-gray-800 hover:bg-gray-700 text-white border border-gray-600 px-6 py-2 rounded-full text-sm font-bold transition-all">
+                    LOAD MORE
+                </button>
+            </div>
 
             <div class="glass rounded-xl overflow-hidden border border-white/5">
                 <div class="bg-black/50 px-4 py-2 border-b border-white/5 flex gap-2">
@@ -184,13 +189,12 @@
 
     <script>
         let currentImages = [];
+        let itemsToShow = 8; // Default jumlah gambar awal
 
         async function scrapeImages() {
             const urlInput = document.getElementById('urlInput');
             const resultArea = document.getElementById('resultArea');
             const btn = document.getElementById('actionBtn');
-            const grid = document.getElementById('grid');
-            const jsonOutput = document.getElementById('jsonOutput');
             
             const url = urlInput.value.trim();
             if (!url) {
@@ -215,7 +219,8 @@
                 if (data.images.length === 0) throw new Error("No public images found.");
 
                 currentImages = data.images;
-                renderResults(data.images);
+                itemsToShow = 8; // Reset counter saat fetch baru
+                renderResults(); // Panggil render
                 
                 // Show Results with animation
                 resultArea.classList.remove('hidden');
@@ -231,25 +236,41 @@
             }
         }
 
-        function renderResults(images) {
+        // Fungsi baru untuk Load More
+        function loadMore() {
+            itemsToShow += 8; // Tambah 8 gambar setiap klik
+            renderResults();
+        }
+
+        function renderResults() {
             const grid = document.getElementById('grid');
             const jsonOutput = document.getElementById('jsonOutput');
+            const loadMoreContainer = document.getElementById('loadMoreContainer');
             
-            // Render Grid
-            grid.innerHTML = images.slice(0, 8).map(img => `
+            // Render Grid (Gunakan itemsToShow)
+            const visibleImages = currentImages.slice(0, itemsToShow);
+            
+            grid.innerHTML = visibleImages.map(img => `
                 <div class="aspect-[2/3] bg-gray-800 rounded-lg overflow-hidden relative group cursor-pointer border border-white/5" onclick="copyToClipboard('${img}')">
                     <img src="${img}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
                     <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <span class="text-xs font-mono text-white border border-white px-2 py-1 rounded">COPY URL</span>
                     </div>
                 </div>
-            `).join('') + (images.length > 8 ? `<div class="aspect-[2/3] flex items-center justify-center text-gray-500 text-xs font-mono">+${images.length - 8} more</div>` : '');
+            `).join('');
 
-            // Render JSON
+            // Cek apakah tombol Load More perlu ditampilkan
+            if (currentImages.length > itemsToShow) {
+                loadMoreContainer.classList.remove('hidden');
+            } else {
+                loadMoreContainer.classList.add('hidden');
+            }
+
+            // Render JSON (TETAP SEMUA DATA / TIDAK DIPOTONG)
             const jsonString = JSON.stringify({
                 status: "success",
-                count: images.length,
-                data: images
+                count: currentImages.length,
+                data: currentImages
             }, null, 2);
             
             // Syntax Highlighting simple implementation
@@ -271,6 +292,7 @@
             document.getElementById('resultArea').classList.add('hidden');
             document.getElementById('urlInput').value = '';
             currentImages = [];
+            itemsToShow = 8;
         }
 
         function showToast(msg, type = 'success') {
