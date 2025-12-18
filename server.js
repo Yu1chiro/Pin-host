@@ -22,66 +22,63 @@ app.get("/scrap", (req, res) => {
 // 
 app.post('/api/scrape', async (req, res) => {
     const { url } = req.body;
-
-    if (!url) {
-        return res.status(400).json({ error: 'URL diperlukan' });
-    }
+    if (!url) return res.status(400).json({ error: 'URL diperlukan' });
 
     try {
-        // 1. Fetch HTML dengan User-Agent palsu agar tidak diblokir langsung
         const { data } = await axios.get(url, {
             headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36',
+                // Menambahkan Referer agar Pinterest mengira kita datang dari halaman utama
+                'Referer': 'https://www.pinterest.com/',
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
                 'Accept-Language': 'en-US,en;q=0.9',
-            }
+            },
+            // Jika kamu punya proxy, masukkan di sini:
+            // proxy: { host: '127.0.0.1', port: 8080 } 
         });
 
         const $ = cheerio.load(data);
-        const images = [];
+        let images = [];
 
-        // 2. Logic Cheerio (Adaptasi dari script JS kamu)
-        $('img').each((i, el) => {
+        // 1. Target Selector Visual (Hanya yang muncul di atas)
+        $('[data-grid-item="true"] img').each((i, el) => {
             const srcset = $(el).attr('srcset');
+            const src = $(el).attr('src');
+            let targetUrl = srcset ? srcset.split(',').map(s => s.trim().split(' ')[0])[0] : src;
+
+            if (targetUrl && targetUrl.includes('i.pinimg.com')) {
+                // Paksa ke 736x sesuai permintaanmu
+                images.push(targetUrl.replace(/\/(?:236x|474x|originals|[0-9]+x)\//, '/736x/'));
+            }
+        });
+
+        // 2. DEEP SCAN (Mengambil gambar yang belum dirender/lazy-load dari JSON)
+        // Kita cari semua string yang polanya mirip URL i.pinimg.com
+        const deepRegex = /https:\/\/i\.pinimg\.com\/[^\s"']+/g;
+        const allMatches = data.match(deepRegex) || [];
+        
+        allMatches.forEach(match => {
+            // Bersihkan URL dari backslash JSON ( \/ )
+            let cleanUrl = match.replace(/\\/g, '');
             
-            if (srcset) {
-                // Memecah srcset menjadi array kandidat
-                const candidates = srcset
-                    .split(',')
-                    .map(s => {
-                        const parts = s.trim().split(' ');
-                        const url = parts[0];
-                        // Kadang size tidak ada, default 1x
-                        const size = parts[1] ? parseFloat(parts[1]) : 1; 
-                        return { url, size };
-                    })
-                    // Sort dari yang terbesar (logic kamu)
-                    .sort((a, b) => b.size - a.size);
-
-                // Ambil URL terbesar
-                const bestUrl = candidates[0]?.url;
-
-                // Filter hanya domain pinimg (logic kamu)
-                if (bestUrl && bestUrl.includes('i.pinimg.com')) {
-                    images.push(bestUrl);
-                }
-            } else {
-                // Fallback jika tidak ada srcset, ambil src biasa
-                const src = $(el).attr('src');
-                if (src && src.includes('i.pinimg.com')) {
-                    images.push(src);
+            // Filter agar hanya mengambil link Pin, bukan icon atau user avatar
+            if (cleanUrl.includes('/736x/') || cleanUrl.includes('/474x/') || cleanUrl.includes('/236x/') || cleanUrl.includes('/originals/')) {
+                const finalUrl = cleanUrl.replace(/\/(?:236x|474x|originals|[0-9]+x)\//, '/736x/');
+                if (finalUrl.match(/\.(jpg|jpeg|png|webp)$/i)) {
+                    images.push(finalUrl);
                 }
             }
         });
 
-        // 3. Hapus duplikat (Logic kamu: [...new Set(urls)])
+        // 3. Hapus Duplikat & Filter Hasil Akhir
         const uniqueImages = [...new Set(images)];
 
-        console.log(`Scraped ${uniqueImages.length} images from ${url}`);
+        console.log(`[Target: 736x] Total Berhasil Fetch: ${uniqueImages.length} images.`);
         res.json({ images: uniqueImages });
 
     } catch (error) {
-        console.error('Error scraping:', error.message);
-        res.status(500).json({ error: 'Gagal mengambil data dari Pinterest. Pastikan URL benar atau board bersifat publik.' });
+        console.error('Error:', error.message);
+        res.status(500).json({ error: 'Terdeteksi blokir atau URL salah. Coba gunakan Proxy.' });
     }
 });
 
